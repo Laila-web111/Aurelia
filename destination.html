@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover destination details, highlights, travel tips, and plan your trip with Aurelia.">
+  <title>Destination — Aurelia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Aurelia home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3c2.5 2.8 4 5.8 4 9s-1.5 6.2-4 9c-2.5-2.8-4-5.8-4-9s1.5-6.2 4-9Z"/></svg>
+        <span class="brand-name">Aurelia</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="destinations.html" data-page="destinations.html">Explore</a></li>
+          <li><a href="favorites.html" data-page="favorites.html">Favorites</a></li>
+          <li><a href="planner.html" data-page="planner.html">Trip Planner</a></li>
+        </ul>
+        <a class="nav-cta" href="planner.html">Plan a Trip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="destination-root">
+    <!-- Detail hero -->
+    <section class="detail-hero" aria-label="Destination hero">
+      <div class="detail-hero-media">
+        <img id="detail-image" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=80" alt="Destination cover image" fetchpriority="high" decoding="async">
+        <div class="detail-hero-overlay"></div>
+      </div>
+      <div class="detail-hero-content">
+        <p class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="destinations.html">Explore</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span id="breadcrumb-current">Destination</span>
+        </p>
+        <span class="detail-category" id="detail-category">Category</span>
+        <h1 class="detail-title" id="detail-title">Destination</h1>
+        <p class="detail-location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px;"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="detail-location">Country</span>
+        </p>
+        <div class="detail-hero-actions">
+          <button class="btn-favorite-large" id="detail-favorite-btn" type="button" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span id="detail-favorite-label">Save to Favorites</span>
+          </button>
+          <button class="btn-save-trip" id="detail-plan-btn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Add to My Trip</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail body -->
+    <section class="detail-body">
+      <div class="container">
+        <div class="detail-layout">
+          <div class="detail-main">
+            <div class="detail-block">
+              <div class="detail-block-header">
+                <h2>Overview</h2>
+                <span class="line-accent" aria-hidden="true"></span>
+              </div>
+              <p class="detail-lead" id="detail-description">Loading destination details...</p>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-block-header">
+                <h2>Popular Attractions</h2>
+                <span class="line-accent" aria-hidden="true"></span>
+              </div>
+              <div class="highlights-grid" id="detail-attractions">
+                <!-- JS -->
+              </div>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-block-header">
+                <h2>Recommended Activities</h2>
+                <span class="line-accent" aria-hidden="true"></span>
+              </div>
+              <ul class="activities-list" id="detail-activities">
+                <!-- JS -->
+              </ul>
+            </div>
+
+            <div class="detail-block">
+              <div class="detail-block-header">
+                <h2>Gallery</h2>
+                <span class="line-accent" aria-hidden="true"></span>
+              </div>
+              <div class="gallery-grid" id="detail-gallery">
+                <!-- JS -->
+              </div>
+            </div>
+
+            <div class="detail-block detail-map-section">
+              <div class="detail-block-header">
+                <h2>On the Map</h2>
+                <span class="line-accent" aria-hidden="true"></span>
+              </div>
+              <p class="detail-lead" style="font-size:16px; margin-bottom:20px; color:#5a5a5a;">Explore the location and discover other beautiful destinations around the world.</p>
+              <div id="destination-map" class="map-container" aria-label="Destination map"></div>
+              <p class="map-caption">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:#6a6a6a; text-decoration:underline;">OpenStreetMap</a> contributors. Click markers to explore other destinations.</p>
+            </div>
+          </div>
+
+          <aside class="detail-sidebar" aria-label="Destination information">
+            <div class="info-card">
+              <h3>Best Time to Visit</h3>
+              <p id="detail-best-time">—</p>
+            </div>
+            <div class="info-card">
+              <h3>Travel Tips</h3>
+              <ul class="info-list" id="detail-tips">
+                <!-- JS -->
+              </ul>
+            </div>
+            <div class="info-card info-card-accent">
+              <h3>Plan this escape</h3>
+              <p>Turn this destination into a journey. Add it to your personal itinerary and start shaping your perfect trip.</p>
+              <a class="btn btn-primary" id="detail-plan-link" href="planner.html">Open Trip Planner</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Not found state (hidden by default) -->
+  <section class="page-hero-compact" id="destination-not-found" style="display:none; min-height:60vh;">
+    <div class="container" style="padding-top:140px; padding-bottom:80px;">
+      <p class="breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="destinations.html">Explore</a></p>
+      <p class="section-label"><span>Destination not found</span></p>
+      <h1 class="page-hero-title">This journey <span class="italic">isn't on the map.</span></h1>
+      <p class="page-hero-description">The destination you're looking for may have been moved or doesn't exist. Let's find you somewhere beautiful.</p>
+      <div style="margin-top:28px;">
+        <a class="btn btn-primary" href="destinations.html">Browse Destinations</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Aurelia home">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3c2.5 2.8 4 5.8 4 9s-1.5 6.2-4 9c-2.5-2.8-4-5.8-4-9s1.5-6.2 4-9Z"/></svg>
+            <span class="brand-name">Aurelia</span>
+          </a>
+          <p class="footer-about">A premium travel discovery platform designed to inspire beautiful journeys and unforgettable escapes.</p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 21l3-8.5V7.5a2.5 2.5 0 1 1 2.2 3.7"/></svg></a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 3h-3a5 5 0 0 0-5 5v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="destinations.html">All Destinations</a></li><li><a href="destinations.html?category=Beaches">Beaches</a></li><li><a href="destinations.html?category=Mountains">Mountains</a></li><li><a href="destinations.html?category=Cultural%20Experiences">Cultural Experiences</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">Our Story</a></li><li><a href="planner.html">Trip Planner</a></li><li><a href="favorites.html">Saved Places</a></li><li><a href="index.html#newsletter-heading">Newsletter</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul class="footer-contact"><li><span class="contact-label">Email</span><a href="mailto:hello@aurelia.travel">hello@aurelia.travel</a></li><li><span class="contact-label">Studio</span>Lisbon, Portugal</li><li><span class="contact-label">Hours</span>Mon – Fri, 9:00 – 18:00</li></ul></div>
+        <div class="footer-col"><h4>Newsletter</h4><p style="font-size:14px; line-height:1.8; color:rgba(248,245,239,0.66); margin-bottom:14px;">Beautiful destinations, delivered occasionally.</p><a class="btn-link" href="index.html#newsletter-heading" style="color:#D8C08F;">Subscribe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Aurelia Travel. Crafted with care for curious travelers.</p>
+        <div class="footer-bottom-links"><a href="destinations.html">Destinations</a><a href="planner.html">Planner</a><a href="favorites.html">Favorites</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/destinations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = getQueryParam('id');
+      const dest = getDestinationById(id);
+      const root = document.getElementById('destination-root');
+      const notFound = document.getElementById('destination-not-found');
+
+      if (!dest) {
+        root.style.display = 'none';
+        notFound.style.display = 'block';
+        document.title = 'Destination Not Found — Aurelia';
+        return;
+      }
+
+      document.title = `${dest.name}, ${dest.country} — Aurelia`;
+      document.getElementById('detail-image').src = dest.image;
+      document.getElementById('detail-image').alt = `${dest.name}, ${dest.country}`;
+      document.getElementById('breadcrumb-current').textContent = dest.name;
+      document.getElementById('detail-category').textContent = dest.category;
+      document.getElementById('detail-title').textContent = dest.name;
+      document.getElementById('detail-location').textContent = `${dest.country} · ${dest.continent}`;
+      document.getElementById('detail-description').textContent = dest.description;
+      document.getElementById('detail-best-time').textContent = dest.bestTime;
+      document.getElementById('detail-plan-link').href = `planner.html?destination=${encodeURIComponent(dest.id)}`;
+
+      // Favorite button
+      const favBtn = document.getElementById('detail-favorite-btn');
+      const favLabel = document.getElementById('detail-favorite-label');
+      function syncFavBtn() {
+        const fav = isFavorite(dest.id);
+        favBtn.classList.toggle('active', fav);
+        favBtn.setAttribute('aria-pressed', String(fav));
+        favLabel.textContent = fav ? 'Saved to Favorites' : 'Save to Favorites';
+        const svg = favBtn.querySelector('svg');
+        if (svg) svg.setAttribute('fill', fav ? 'currentColor' : 'none');
+      }
+      syncFavBtn();
+      favBtn.addEventListener('click', () => {
+        const nowFav = toggleFavorite(dest.id);
+        syncFavBtn();
+        showToast(nowFav ? `${dest.name} saved to favorites` : `${dest.name} removed from favorites`, nowFav ? 'success' : 'info');
+      });
+
+      // Plan button
+      document.getElementById('detail-plan-btn').addEventListener('click', () => {
+        window.location.href = `planner.html?destination=${encodeURIComponent(dest.id)}`;
+      });
+
+      // Attractions
+      const attractionsEl = document.getElementById('detail-attractions');
+      attractionsEl.innerHTML = dest.attractions.map(a => `
+        <div class="highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 22s8-4.5 8-11.8A8 8 0 0 0 4 10.2C4 17.5 12 22 12 22Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span>${escapeHtml(a)}</span>
+        </div>
+      `).join('');
+
+      // Activities
+      const activitiesEl = document.getElementById('detail-activities');
+      activitiesEl.innerHTML = dest.activities.map((a, i) => `
+        <li><span class="activity-num">0${i + 1}</span><span>${escapeHtml(a)}</span></li>
+      `).join('');
+
+      // Tips
+      const tipsEl = document.getElementById('detail-tips');
+      tipsEl.innerHTML = dest.tips.map(t => `<li>${escapeHtml(t)}</li>`).join('');
+
+      // Gallery
+      const galleryEl = document.getElementById('detail-gallery');
+      const galleryImages = (dest.gallery && dest.gallery.length ? dest.gallery : [dest.image]).slice(0, 5);
+      galleryEl.innerHTML = galleryImages.map((src, i) => `
+        <figure class="gallery-item">
+          <img src="${escapeHtml(src)}" alt="${escapeHtml(dest.name)} - gallery image ${i + 1}" loading="lazy">
+        </figure>
+      `).join('');
+
+      // Map
+      initDestinationMap(dest);
+    });
+  </script>
+</body>
+</html>

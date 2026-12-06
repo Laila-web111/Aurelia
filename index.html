@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aurelia is a premium travel discovery platform. Explore breathtaking destinations, save your favorites, and plan unforgettable journeys around the world.">
+  <title>Aurelia — Discover the World, Your Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Aurelia home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3.5 12h17"/>
+          <path d="M12 3c2.5 2.8 4 5.8 4 9s-1.5 6.2-4 9c-2.5-2.8-4-5.8-4-9s1.5-6.2 4-9Z"/>
+        </svg>
+        <span class="brand-name">Aurelia</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="destinations.html" data-page="destinations.html">Explore</a></li>
+          <li><a href="favorites.html" data-page="favorites.html">Favorites</a></li>
+          <li><a href="planner.html" data-page="planner.html">Trip Planner</a></li>
+        </ul>
+        <a class="nav-cta" href="destinations.html">Start Exploring</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=80" alt="Wooden boat on a turquoise lake surrounded by mountains in Switzerland" fetchpriority="high" decoding="async">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <p class="section-label section-label-light hero-eyebrow">
+          <span>The art of travel</span>
+        </p>
+        <h1 class="hero-title">
+          <span class="line">Discover the World,</span>
+          <span class="line italic">Your Way.</span>
+        </h1>
+        <p class="hero-description">Curated destinations, unforgettable experiences, and journeys crafted around the way you love to travel. Let Aurelia be your guide to the extraordinary.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="destinations.html">Explore Destinations</a>
+          <a class="btn btn-outline" href="#featured">View Featured</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m3.5 9 3 1 1.5 3.5L7 16l-2 1M20.5 9l-3 1-1.5 3.5L17 16l2 1M9 3.5 10 7l2 1 2-1 1-3.5M8 21l2-3h4l2 3"/></svg>
+            <span>12 handpicked destinations</span>
+          </div>
+          <div class="trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Save &amp; plan your journey</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-search-panel">
+        <p class="search-panel-label">Where to next?</p>
+        <p class="search-panel-sub">Search by destination or country and begin your next escape.</p>
+        <form class="search-form" id="home-search-form" role="search">
+          <div class="search-field">
+            <span class="search-field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <label class="sr-only" for="home-search-input">Search destination or country</label>
+            <input type="text" id="home-search-input" name="q" placeholder="Search a destination or country..." autocomplete="off">
+          </div>
+          <div class="search-field search-field-select">
+            <span class="search-field-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <label class="sr-only" for="home-category-select">Category</label>
+            <select id="home-category-select" name="category">
+              <option value="">All travel styles</option>
+              <option value="Beaches">Beaches</option>
+              <option value="Mountains">Mountains</option>
+              <option value="Cities">Cities</option>
+              <option value="Nature">Nature</option>
+              <option value="Cultural Experiences">Cultural Experiences</option>
+              <option value="Luxury Escapes">Luxury Escapes</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary search-submit">
+            <span>Search</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+        <p class="search-panel-note">Popular: Santorini, Kyoto, Marrakech, Bali</p>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#featured" aria-label="Scroll to featured destinations">
+      <span>Scroll</span>
+      <span class="hero-scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- Featured Destinations -->
+  <section class="featured-section" id="featured" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-header section-header-row reveal">
+        <div>
+          <p class="section-label"><span>Featured Destinations</span></p>
+          <h2 class="section-heading" id="featured-heading">Places that stay <span class="italic">with you.</span></h2>
+          <p class="section-description">A curated collection of the world's most captivating places, chosen for their beauty, character, and sense of wonder.</p>
+        </div>
+        <a class="btn btn-outline-dark" href="destinations.html">View All Destinations</a>
+      </div>
+      <div class="destinations-grid" id="featured-grid" aria-label="Featured destinations">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section class="experiences-section" aria-labelledby="experiences-heading">
+    <div class="container">
+      <div class="section-header-centered reveal">
+        <p class="section-label"><span>Travel by Experience</span></p>
+        <h2 class="section-heading" id="experiences-heading">Find the journey that <span class="italic">moves you.</span></h2>
+        <p class="section-description">Every traveler is different. Explore destinations by the feeling you're chasing, from sun-drenched shores to mountain stillness.</p>
+      </div>
+      <div class="experiences-grid reveal">
+        <a class="experience-card" href="destinations.html?category=Beaches">
+          <div class="experience-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>
+          </div>
+          <h3>Beaches</h3>
+          <p>Turquoise waters, soft sands, and endless horizons.</p>
+          <span class="experience-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="experience-card" href="destinations.html?category=Mountains">
+          <div class="experience-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+          </div>
+          <h3>Mountains</h3>
+          <p>Majestic peaks, crisp air, and breathtaking vistas.</p>
+          <span class="experience-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="experience-card" href="destinations.html?category=Cities">
+          <div class="experience-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M5 21V7l8-4 6 3v15"/><path d="M9 21v-6h4v6M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>
+          </div>
+          <h3>Cities</h3>
+          <p>Culture, cuisine, and the pulse of iconic streets.</p>
+          <span class="experience-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="experience-card" href="destinations.html?category=Nature">
+          <div class="experience-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22V8M12 8c-3 0-6 2-7 6 3 0 5-1 7-3M12 8c3 0 6 2 7 6-3 0-5-1-7-3M12 8c0-3 2-5 4-6 0 3-1 5-4 6M12 8c0-3-2-5-4-6 0 3 1 5 4 6"/></svg>
+          </div>
+          <h3>Nature</h3>
+          <p>Wild landscapes that restore the soul and senses.</p>
+          <span class="experience-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="experience-card" href="destinations.html?category=Cultural%20Experiences">
+          <div class="experience-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21h18M4 18h16M6 18V9l6-5 6 5v9M9 18v-3a3 3 0 0 1 6 0v3"/></svg>
+          </div>
+          <h3>Cultural</h3>
+          <p>Traditions, history, and stories that linger.</p>
+          <span class="experience-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+        <a class="experience-card" href="destinations.html?category=Luxury%20Escapes">
+          <div class="experience-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9L12 3Z"/></svg>
+          </div>
+          <h3>Luxury</h3>
+          <p>Refined escapes designed for indulgence and ease.</p>
+          <span class="experience-link">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inspiration / Editorial -->
+  <section class="inspiration-section" aria-labelledby="inspiration-heading">
+    <div class="inspiration-layout">
+      <div class="inspiration-media">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1400&q=80" alt="Venice canal with historic buildings at golden hour" loading="lazy">
+        <div class="inspiration-media-overlay"></div>
+      </div>
+      <div class="inspiration-content reveal">
+        <p class="section-label section-label-light"><span>The Aurelia Philosophy</span></p>
+        <h2 class="section-heading section-heading-light" id="inspiration-heading">Travel is not just where you go.<br><span class="italic">It's how it changes you.</span></h2>
+        <p class="section-description section-description-light">We believe the best journeys are the ones that feel personal. Aurelia helps you discover places that match your spirit, save the ones you love, and shape them into a trip you'll never forget.</p>
+        <div class="inspiration-signature">
+          <span class="signature-line" aria-hidden="true"></span>
+          <p>"Collect moments, not just destinations."</p>
+        </div>
+        <a class="btn btn-primary" href="planner.html">Plan Your Journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal / Inspiration cards -->
+  <section class="journal-section" aria-labelledby="journal-heading">
+    <div class="container">
+      <div class="section-header section-header-row reveal">
+        <div>
+          <p class="section-label"><span>Travel Inspiration</span></p>
+          <h2 class="section-heading" id="journal-heading">Ideas for your <span class="italic">next escape.</span></h2>
+          <p class="section-description">A few ways to begin. Follow your curiosity and let the world surprise you.</p>
+        </div>
+      </div>
+      <div class="journal-grid reveal">
+        <a class="journal-card" href="destinations.html?category=Beaches">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80" alt="Overwater villas in the Maldives at sunset" loading="lazy">
+          <div class="journal-card-overlay"></div>
+          <div class="journal-card-content">
+            <span class="journal-tag">Sun &amp; Sea</span>
+            <h3>The art of the barefoot escape</h3>
+            <p>Discover islands and coastlines where time slows down.</p>
+            <span class="journal-cta">Explore beaches <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="journal-card" href="destinations.html?category=Cultural%20Experiences">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80" alt="Historic street in Kyoto with traditional architecture" loading="lazy">
+          <div class="journal-card-overlay"></div>
+          <div class="journal-card-content">
+            <span class="journal-tag">Culture &amp; Heritage</span>
+            <h3>Walk through living history</h3>
+            <p>Ancient cities, timeless rituals, and stories etched in stone.</p>
+            <span class="journal-cta">Discover culture <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="journal-card" href="destinations.html?category=Mountains">
+          <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80" alt="Northern lights over snowy mountains" loading="lazy">
+          <div class="journal-card-overlay"></div>
+          <div class="journal-card-content">
+            <span class="journal-tag">Wild &amp; Scenic</span>
+            <h3>Find beauty above the clouds</h3>
+            <p>Mountain escapes that take your breath away.</p>
+            <span class="journal-cta">Explore mountains <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section" aria-labelledby="newsletter-heading">
+    <div class="container">
+      <div class="newsletter-layout">
+        <div class="newsletter-content reveal">
+          <p class="section-label"><span>Stay Inspired</span></p>
+          <h2 class="section-heading" id="newsletter-heading">Let the world come <span class="italic">to you.</span></h2>
+          <p class="section-description">Subscribe for destination inspiration, travel ideas, and beautiful places worth adding to your list. No noise, just wanderlust.</p>
+        </div>
+        <div class="newsletter-form-wrap reveal">
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <div class="newsletter-fields">
+              <input type="email" id="newsletter-email" name="email" placeholder="Enter your email address" autocomplete="email" required>
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <p class="form-feedback" aria-live="polite"></p>
+            <p class="newsletter-note">By subscribing, you agree to receive occasional travel inspiration from Aurelia. No spam, ever.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Aurelia home">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.5 12h17"/>
+              <path d="M12 3c2.5 2.8 4 5.8 4 9s-1.5 6.2-4 9c-2.5-2.8-4-5.8-4-9s1.5-6.2 4-9Z"/>
+            </svg>
+            <span class="brand-name">Aurelia</span>
+          </a>
+          <p class="footer-about">A premium travel discovery platform designed to inspire beautiful journeys and unforgettable escapes.</p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 21l3-8.5V7.5a2.5 2.5 0 1 1 2.2 3.7"/></svg>
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 3h-3a5 5 0 0 0-5 5v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="destinations.html">All Destinations</a></li>
+            <li><a href="destinations.html?category=Beaches">Beaches</a></li>
+            <li><a href="destinations.html?category=Mountains">Mountains</a></li>
+            <li><a href="destinations.html?category=Cultural%20Experiences">Cultural Experiences</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#featured">Our Story</a></li>
+            <li><a href="planner.html">Trip Planner</a></li>
+            <li><a href="favorites.html">Saved Places</a></li>
+            <li><a href="index.html#newsletter-heading">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><span class="contact-label">Email</span><a href="mailto:hello@aurelia.travel">hello@aurelia.travel</a></li>
+            <li><span class="contact-label">Studio</span>Lisbon, Portugal</li>
+            <li><span class="contact-label">Hours</span>Mon – Fri, 9:00 – 18:00</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:14px; line-height:1.8; color:rgba(248,245,239,0.66); margin-bottom:14px;">Beautiful destinations, delivered occasionally.</p>
+          <a class="btn-link" href="#newsletter-heading" style="color:#D8C08F;">Subscribe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Aurelia Travel. Crafted with care for curious travelers.</p>
+        <div class="footer-bottom-links">
+          <a href="destinations.html">Destinations</a>
+          <a href="planner.html">Planner</a>
+          <a href="favorites.html">Favorites</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/destinations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Home page: featured destinations + search form
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('featured-grid');
+      if (grid) {
+        const featured = getFeaturedDestinations(6);
+        featured.forEach(dest => grid.appendChild(createDestinationCard(dest)));
+      }
+
+      const form = document.getElementById('home-search-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const q = document.getElementById('home-search-input').value.trim();
+          const category = document.getElementById('home-category-select').value;
+          const params = new URLSearchParams();
+          if (q) params.set('q', q);
+          if (category) params.set('category', category);
+          const query = params.toString();
+          window.location.href = 'destinations.html' + (query ? '?' + query : '');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

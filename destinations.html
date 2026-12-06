@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore handpicked destinations around the world with Aurelia. Filter by continent, travel style, and more.">
+  <title>Explore Destinations — Aurelia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header inner-page" id="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Aurelia home">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3c2.5 2.8 4 5.8 4 9s-1.5 6.2-4 9c-2.5-2.8-4-5.8-4-9s1.5-6.2 4-9Z"/></svg>
+        <span class="brand-name">Aurelia</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="destinations.html" data-page="destinations.html">Explore</a></li>
+          <li><a href="favorites.html" data-page="favorites.html">Favorites</a></li>
+          <li><a href="planner.html" data-page="planner.html">Trip Planner</a></li>
+        </ul>
+        <a class="nav-cta" href="planner.html">Plan a Trip</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero" aria-label="Explore destinations">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=80" alt="Scenic mountain lake landscape" decoding="async">
+      <div class="page-hero-overlay"></div>
+    </div>
+    <div class="container page-hero-content">
+      <p class="breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span>Explore</span></p>
+      <p class="section-label"><span>The Collection</span></p>
+      <h1 class="page-hero-title">Explore <span class="italic">extraordinary</span> places.</h1>
+      <p class="page-hero-description">From sun-drenched coasts to ancient cities, discover destinations chosen for their beauty, character, and unforgettable experiences.</p>
+    </div>
+  </section>
+
+  <section class="filters-section" aria-label="Destination filters">
+    <div class="container">
+      <div class="filters-bar">
+        <div class="filter-group filter-group-search">
+          <label for="filter-search">Search</label>
+          <div class="filter-input-wrap">
+            <span class="input-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <input type="text" id="filter-search" class="filter-control" placeholder="Search by destination or country..." autocomplete="off">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="filter-continent">Continent</label>
+          <select id="filter-continent" class="filter-control">
+            <option value="">All continents</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-category">Travel style</label>
+          <select id="filter-category" class="filter-control">
+            <option value="">All styles</option>
+            <option value="Beaches">Beaches</option>
+            <option value="Mountains">Mountains</option>
+            <option value="Cities">Cities</option>
+            <option value="Nature">Nature</option>
+            <option value="Cultural Experiences">Cultural Experiences</option>
+            <option value="Luxury Escapes">Luxury Escapes</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-sort">Sort by</label>
+          <select id="filter-sort" class="filter-control">
+            <option value="popular">Most popular</option>
+            <option value="az">Name (A–Z)</option>
+            <option value="za">Name (Z–A)</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="btn-reset" id="filter-reset">Reset</button>
+        </div>
+      </div>
+      <div class="results-bar">
+        <p class="results-count" id="results-count"><strong>0</strong> destinations</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="destinations-results" aria-label="Destination results">
+    <div class="container">
+      <div class="destinations-grid" id="destinations-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="empty-state" id="no-results" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6"/></svg>
+        </div>
+        <h3>No destinations found</h3>
+        <p>We couldn't find a match for your filters. Try adjusting your search or exploring a different travel style.</p>
+        <button class="btn btn-outline-dark" id="empty-reset-btn" type="button">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Aurelia home">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17"/><path d="M12 3c2.5 2.8 4 5.8 4 9s-1.5 6.2-4 9c-2.5-2.8-4-5.8-4-9s1.5-6.2 4-9Z"/></svg>
+            <span class="brand-name">Aurelia</span>
+          </a>
+          <p class="footer-about">A premium travel discovery platform designed to inspire beautiful journeys and unforgettable escapes.</p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 21l3-8.5V7.5a2.5 2.5 0 1 1 2.2 3.7"/></svg></a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 3h-3a5 5 0 0 0-5 5v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3V3Z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="destinations.html">All Destinations</a></li><li><a href="destinations.html?category=Beaches">Beaches</a></li><li><a href="destinations.html?category=Mountains">Mountains</a></li><li><a href="destinations.html?category=Cultural%20Experiences">Cultural Experiences</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html">Our Story</a></li><li><a href="planner.html">Trip Planner</a></li><li><a href="favorites.html">Saved Places</a></li><li><a href="index.html#newsletter-heading">Newsletter</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul class="footer-contact"><li><span class="contact-label">Email</span><a href="mailto:hello@aurelia.travel">hello@aurelia.travel</a></li><li><span class="contact-label">Studio</span>Lisbon, Portugal</li><li><span class="contact-label">Hours</span>Mon – Fri, 9:00 – 18:00</li></ul></div>
+        <div class="footer-col"><h4>Newsletter</h4><p style="font-size:14px; line-height:1.8; color:rgba(248,245,239,0.66); margin-bottom:14px;">Beautiful destinations, delivered occasionally.</p><a class="btn-link" href="index.html#newsletter-heading" style="color:#D8C08F;">Subscribe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Aurelia Travel. Crafted with care for curious travelers.</p>
+        <div class="footer-bottom-links"><a href="destinations.html">Destinations</a><a href="planner.html">Planner</a><a href="favorites.html">Favorites</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/destinations.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('destinations-grid');
+      const searchInput = document.getElementById('filter-search');
+      const continentSelect = document.getElementById('filter-continent');
+      const categorySelect = document.getElementById('filter-category');
+      const sortSelect = document.getElementById('filter-sort');
+      const resetBtn = document.getElementById('filter-reset');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const noResults = document.getElementById('no-results');
+      const resultsCount = document.getElementById('results-count');
+
+      // Populate continents
+      getUniqueContinents().forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        continentSelect.appendChild(opt);
+      });
+
+      // Apply query params
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get('q') || '';
+      const catParam = params.get('category') || '';
+      const contParam = params.get('continent') || '';
+      if (qParam) searchInput.value = qParam;
+      if (catParam) categorySelect.value = catParam;
+      if (contParam) continentSelect.value = contParam;
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const continent = continentSelect.value;
+        const category = categorySelect.value;
+        const sort = sortSelect.value;
+
+        let list = getAllDestinations().filter(d => {
+          const matchesQ = !q || d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q) || d.shortDescription.toLowerCase().includes(q);
+          const matchesContinent = !continent || d.continent === continent;
+          const matchesCategory = !category || d.category === category;
+          return matchesQ && matchesContinent && matchesCategory;
+        });
+
+        if (sort === 'popular') list.sort((a,b) => b.popularity - a.popularity);
+        if (sort === 'az') list.sort((a,b) => a.name.localeCompare(b.name));
+        if (sort === 'za') list.sort((a,b) => b.name.localeCompare(a.name));
+
+        grid.innerHTML = '';
+        list.forEach(d => grid.appendChild(createDestinationCard(d)));
+
+        resultsCount.innerHTML = `<strong>${list.length}</strong> destination${list.length === 1 ? '' : 's'}`;
+        const hasResults = list.length > 0;
+        grid.hidden = !hasResults;
+        noResults.hidden = hasResults;
+
+        // Update URL (without reloading) for shareability
+        const newParams = new URLSearchParams();
+        if (q) newParams.set('q', q);
+        if (category) newParams.set('category', category);
+        if (continent) newParams.set('continent', continent);
+        if (sort && sort !== 'popular') newParams.set('sort', sort);
+        const newUrl = window.location.pathname + (newParams.toString() ? '?' + newParams.toString() : '');
+        window.history.replaceState({}, '', newUrl);
+      }
+
+      const debouncedRender = debounce(render, 250);
+      searchInput.addEventListener('input', debouncedRender);
+      continentSelect.addEventListener('change', render);
+      categorySelect.addEventListener('change', render);
+      sortSelect.addEventListener('change', render);
+
+      function resetFilters() {
+        searchInput.value = '';
+        continentSelect.value = '';
+        categorySelect.value = '';
+        sortSelect.value = 'popular';
+        render();
+      }
+      resetBtn.addEventListener('click', resetFilters);
+      emptyResetBtn.addEventListener('click', resetFilters);
+
+      // Sort from URL
+      const sortParam = params.get('sort');
+      if (sortParam) sortSelect.value = sortParam;
+
+      render();
+    });
+  </script>
+</body>
+</html>
